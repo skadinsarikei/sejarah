@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enjin Permainan Sejarah Tahun 5 🏛️</title>
+
+  <!-- Google Fonts: Cinzel (tajuk), Lora (tubuh), Rajdhani (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER — Logo + Info Pemain
+     ============================================================ -->
+<header id="header">
+  <div class="logo-area">
+    <div class="logo-icon">🏛️</div>
+    <h1>
+      Enjin Sejarah
+      <span>Tahun 5 — KSSR Semakan</span>
+    </h1>
+  </div>
+
+  <div class="player-info">
+    <div class="info-chip" id="chip-nama">
+      <span class="chip-icon">👤</span> —
+    </div>
+    <div class="info-chip" id="chip-skor">
+      <span class="chip-icon">⭐</span> Skor: 0
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN CONTENT — Kontainer untuk semua layar
+     ============================================================ -->
+<main id="app-container">
+
+  <!-- ================================================================
+       LAYAR HOME — Login / Selamat Datang
+       ================================================================ -->
+  <section id="screen-home">
+    <div class="hero-badge">🏛️</div>
+    <h2>Selamat Datang, Pahlawan Sejarah!</h2>
+    <p class="subtitle">Uji pengetahuan sejarah Malaysia anda melalui permainan yang menyeronokkan.</p>
+
+    <div class="login-box">
+      <label for="input-nama">Nama Anda</label>
+      <input type="text" id="input-nama" placeholder="Masukkan nama anda..." autocomplete="off" />
+      <button class="btn-emas btn-besar" id="btn-masuk" style="margin-top: 18px;">
+        Mula Bermain ▶
+      </button>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       LAYAR UNITS — Pilih Unit / Topik
+       ================================================================ -->
+  <section id="screen-units" class="hidden">
+    <h2 class="screen-title">Pilih Topik</h2>
+    <p class="screen-subtitle">Senarai unit sejarah Malaysia — Pilih topik untuk bermain</p>
+
+    <!-- Grid kad unit (diisi secara dinamik oleh JavaScript) -->
+    <div id="unit-grid"></div>
+  </section>
+
+  <!-- ================================================================
+       LAYAR GAME — Permainan Aktif
+       ================================================================ -->
+  <section id="screen-game" class="hidden">
+    <!-- Game Header: Tajuk + Jenis Game -->
+    <div class="game-header">
+      <h2>Unit</h2>
+      <span class="game-type-badge">MCQ</span>
+    </div>
+
+    <!-- Game Area: Kandungan permainan (diisi dinamik mengikut jenis game) -->
+    <div id="game-area">
+      <div class="spinner"></div>
+      <p class="loading-text">Memuat permainan...</p>
+    </div>
+
+    <!-- Game Navigation: Progres + Butang Seterusnya -->
+    <div class="game-nav">
+      <span class="game-progress-text">Soalan 1 dari 1 | Skor: 0</span>
+      <button class="btn-emas" id="btn-seterusnya" style="display:none; padding:9px 24px; font-size:0.85rem;">
+        Seterusnya →
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER — Termasuk link ke Panel Guru
+     ============================================================ -->
+<footer id="footer">
+  <p>© 2024 Enjin Permainan Sejarah Tahun 5 — KSSR Semakan</p>
+  <a href="#" id="link-panel-guru" class="link-admin">Panel Guru</a>
+</footer>
+
+<!-- ============================================================
+     MODAL UMUM — Untuk pesan / keputusan permainan
+     ============================================================ -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal-box" id="modal-box">
+    <h3>Judul Modal</h3>
+    <p>Kandungan modal akan diisi secara dinamik.</p>
+    <div class="modal-actions">
+      <button class="btn-emas">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PASSWORD MODAL — Akses Panel Guru
+     ============================================================ -->
+<div class="modal-overlay hidden" id="password-modal">
+  <div class="modal-box">
+    <h3>🔐 Akses Panel Guru</h3>
+    <p>Masukkan password untuk buka panel administrasi.</p>
+    <div id="password-error" style="color:#E74C3C; font-size:0.82rem; min-height:1.2em; margin-bottom:4px;"></div>
+    <input type="password" id="input-password" placeholder="••••••••" />
+    <div class="modal-actions" style="margin-top: 14px;">
+      <button class="btn-emas" id="btn-submit-password" style="font-size:0.85rem; padding:9px 22px;">Masuk</button>
+      <button class="btn-outline" id="btn-batal-password">Batalkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN PANEL — Tersembunyi secara lalai
+     Buka melalui: Footer → "Panel Guru" → Masukkan Password
+     ============================================================ -->
+<div id="admin-overlay">
+
+  <!-- Admin Header -->
+  <div class="admin-header">
+    <h2>⚙️ Panel Administrasi — Generator Data Soalan</h2>
+    <button class="btn-tutup-admin" id="btn-tutup-admin">✕ Tutup</button>
+  </div>
+
+  <!-- Admin Content -->
+  <div class="admin-content">
+
+    <!-- Pilih Jenis Game -->
+    <div class="admin-row">
+      <label>Pilih Jenis Permainan</label>
+      <select id="select-game-type">
+        <!-- Option diisi dinamik oleh admin.js -->
+      </select>
+    </div>
+
+    <!-- Borang Dinamik (diisi berdasarkan jenis game yang dipilih) -->
+    <div id="admin-form-container">
+      <p style="color: rgba(255,255,255,0.3); text-align:center; font-style:italic; font-size:0.85rem;">
+        Pilih jenis permainan di atas untuk mula...
+      </p>
+    </div>
+
+    <!-- Preview JSON -->
+    <div class="admin-row">
+      <label>Preview JSON</label>
+      <div id="json-preview">// Pilih jenis permainan dan lengkapi borang untuk melihat preview...</div>
+    </div>
+
+    <!-- Butang Aksi -->
+    <div class="admin-actions">
+      <button class="btn-generate" id="btn-generate">⚡ Generate JSON</button>
+      <button class="btn-copy" id="btn-copy">📋 Copy JSON</button>
+    </div>
+
+    <!-- Status Mesej -->
+    <div class="admin-status" id="admin-status"></div>
+
+    <!-- Panduan Penggunaan -->
+    <div style="margin-top: 32px; padding: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.15); border-radius: 10px;">
+      <h4 style="color: var(--emas-cahaya); font-family: var(--font-ui); font-size: 0.85rem; margin-bottom: 10px;">📘 Cara Penggunaan</h4>
+      <ol style="color: rgba(255,255,255,0.5); font-size: 0.78rem; line-height: 1.7; padding-left: 18px;">
+        <li>Pilih jenis permainan dari dropdown di atas.</li>
+        <li>Lengkapi semua field dalam borang yang muncul.</li>
+        <li>Klik <strong style="color:var(--emas-cahaya);">⚡ Generate JSON</strong> untuk menjana JSON.</li>
+        <li>Klik <strong style="color:#5dade2;">📋 Copy JSON</strong> untuk salin ke clipboard.</li>
+        <li>Buka Google Sheets → Tab <em>DATA_PERMAINAN</em>.</li>
+        <li>Tambah row baru dan paste JSON ke kolum <em>DATA_JSON</em>.</li>
+        <li>Isi kolum <em>ID_UNIT</em> dan <em>JENIS_GAME</em> dengan betul.</li>
+      </ol>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT — ES6 Modules (type="module")
+     main.js adalah entry point utama aplikasi
+     ============================================================ -->
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

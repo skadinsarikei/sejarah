@@ -1,0 +1,1149 @@
+/* ============================================================
+   STYLE.CSS — Tema Sejarah Malaysia (Emas, Songket, Kayu)
+   Enjin Permainan Sejarah Tahun 5
+   Responsif: Desktop, Tablet, Mobile
+   ============================================================ */
+
+/* --- VARIABLE TEMA GLOBAL (Warna Emas + Songket + Kayu) --- */
+:root {
+  --emas-gelap: #8B6914;
+  --emas-terang: #D4AF37;
+  --emas-cahaya: #F0D060;
+  --emas-langsingan: #FFF8DC;
+  --songket-merah: #8B1A1A;
+  --songket-merah-terang: #C0392B;
+  --songket-burgundy: #5C0A0A;
+  --kayu-gelap: #3B2314;
+  --kayu-sedang: #6B4226;
+  --kayu-terang: #A0714F;
+  --kayu-krim: #F5E6D3;
+  --putih: #FFFFFF;
+  --abu-muda: #F9F3EC;
+  --abu-sedang: #C9B99A;
+  --teks-gelap: #2C1810; /* Warna teks utama */
+  --hijau-betul: #27AE60;
+  --merah-salah: #E74C3C;
+  --biru-info: #2E86C1;
+  --font-tajuk: 'Cinzel', 'Palatino Linotype', serif;
+  --font-tubuh: 'Lora', 'Georgia', serif;
+  --font-ui: 'Rajdhani', 'Segoe UI', sans-serif;
+  --bayang: 0 4px 24px rgba(59, 35, 20, 0.25);
+  --bayang-kuat: 0 8px 40px rgba(59, 35, 20, 0.4);
+  --radius: 12px;
+  --radius-kecil: 6px;
+}
+
+/* --- RESET & BASE --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-tubuh);
+  background: var(--kayu-krim);
+  color: var(--teks-gelap);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- LATAR BELAKANG TEKSTUR KAYU --- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 120px,
+      rgba(107, 66, 38, 0.03) 120px,
+      rgba(107, 66, 38, 0.03) 121px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 80px,
+      rgba(59, 35, 20, 0.02) 80px,
+      rgba(59, 35, 20, 0.02) 81px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   HEADER — Logo + Nav Bar
+   ============================================================ */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, var(--kayu-gelap) 0%, var(--kayu-sedang) 100%);
+  border-bottom: 3px solid var(--emas-terang);
+  box-shadow: var(--bayang);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#header .logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#header .logo-area .logo-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--emas-terang);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border: 2px solid var(--emas-cahaya);
+}
+
+#header .logo-area h1 {
+  font-family: var(--font-tajuk);
+  color: var(--emas-cahaya);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+#header .logo-area h1 span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--abu-sedang);
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Header — Skor & Level Display */
+#header .player-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.info-chip {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--emas-terang);
+  border-radius: 20px;
+  padding: 5px 14px;
+  color: var(--emas-cahaya);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.info-chip .chip-icon { font-size: 1rem; }
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+#app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  min-height: calc(100vh - 80px);
+}
+
+/* ============================================================
+   LAYAR SELAMAT DATANG (LANDING / HOME)
+   ============================================================ */
+#screen-home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0;
+  animation: fadeInDown 0.6s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#screen-home .hero-badge {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--emas-cahaya) 0%, var(--emas-gelak) 70%);
+  border: 4px solid var(--emas-terang);
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.4), var(--bayang);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  margin-bottom: 24px;
+  animation: heroPulse 3s ease-in-out infinite;
+}
+
+@keyframes heroPulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(212,175,55,0.4), var(--bayang); }
+  50%      { box-shadow: 0 0 70px rgba(212,175,55,0.7), var(--bayang-kuat); }
+}
+
+#screen-home h2 {
+  font-family: var(--font-tajuk);
+  color: var(--songket-merah);
+  font-size: 2rem;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+#screen-home .subtitle {
+  color: var(--kayu-sedang);
+  font-size: 1rem;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+/* --- Login / Nama Murid --- */
+#screen-home .login-box {
+  background: var(--putih);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--bayang);
+  border: 1px solid var(--abu-sedang);
+  width: 100%;
+  max-width: 380px;
+  margin-bottom: 28px;
+}
+
+#screen-home .login-box label {
+  display: block;
+  font-family: var(--font-ui);
+  color: var(--kayu-gelap);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+#screen-home .login-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--abu-sedang);
+  border-radius: var(--radius-kecil);
+  font-family: var(--font-tubuh);
+  font-size: 1rem;
+  transition: border-color 0.3s;
+  background: var(--abu-muda);
+}
+
+#screen-home .login-box input:focus {
+  outline: none;
+  border-color: var(--emas-terang);
+  background: var(--putih);
+}
+
+/* ============================================================
+   BUTANG UTAMA (Shared Button Styles)
+   ============================================================ */
+.btn-emas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--emas-terang) 0%, var(--emas-gelak) 100%);
+  color: var(--putih);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(139, 105, 20, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.btn-emas:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(139, 105, 20, 0.5);
+  filter: brightness(1.08);
+}
+
+.btn-emas:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(139, 105, 20, 0.4);
+}
+
+.btn-emas.btn-besar {
+  font-size: 1.15rem;
+  padding: 14px 44px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn-songket {
+  background: linear-gradient(135deg, var(--songket-merah-terang) 0%, var(--songket-burgundy) 100%);
+  color: var(--putih);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+  box-shadow: 0 3px 12px rgba(139, 26, 26, 0.35);
+}
+
+.btn-songket:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--kayu-sedang);
+  border: 2px solid var(--abu-sedang);
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.btn-outline:hover {
+  border-color: var(--emas-terang);
+  color: var(--emas-gelak);
+  background: rgba(212,175,55,0.08);
+}
+
+/* ============================================================
+   LAYAR PEMILIHAN UNIT (Unit Selection Screen)
+   ============================================================ */
+#screen-units {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+#screen-units .screen-title {
+  font-family: var(--font-tajuk);
+  color: var(--songket-merah);
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+#screen-units .screen-subtitle {
+  text-align: center;
+  color: var(--kayu-sedang);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+/* Grid Kad Unit */
+#unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.unit-card {
+  background: var(--putih);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--bayang);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.unit-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--emas-terang), var(--songket-merah-terang), var(--emas-terang));
+}
+
+.unit-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--emas-terang);
+  box-shadow: var(--bayang-kuat);
+}
+
+.unit-card .card-number {
+  position: absolute;
+  top: 14px; right: 18px;
+  font-family: var(--font-tajuk);
+  font-size: 2rem;
+  color: rgba(139, 105, 20, 0.12);
+  font-weight: 700;
+}
+
+.unit-card .card-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.unit-card h3 {
+  font-family: var(--font-ui);
+  color: var(--kayu-gelap);
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.unit-card .card-meta {
+  font-size: 0.78rem;
+  color: var(--kayu-terang);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unit-card .progress-bar-mini {
+  flex: 1;
+  height: 5px;
+  background: var(--abu-sedang);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.unit-card .progress-bar-mini .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emas-terang), var(--hijau-betul));
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* ============================================================
+   LAYAR PERMAINAN — GAME SCREEN (Kontainer Utama)
+   ============================================================ */
+#screen-game {
+  animation: fadeIn 0.4s ease;
+}
+
+/* Game Header — Tajuk + Timer */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--abu-sedang);
+}
+
+.game-header h2 {
+  font-family: var(--font-tajuk);
+  color: var(--songket-merah);
+  font-size: 1.3rem;
+}
+
+.game-header .game-type-badge {
+  background: var(--songket-merah);
+  color: var(--putih);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Game Body — Area utama permainan (diisi secara dinamik) */
+#game-area {
+  background: var(--putih);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--bayang);
+  border: 1px solid var(--abu-sedang);
+  min-height: 320px;
+}
+
+/* ============================================================
+   MCQ GAME — Kuiz Soalan Berbilangan Jawapan
+   ============================================================ */
+.mcq-soalan {
+  font-family: var(--font-tubuh);
+  font-size: 1.15rem;
+  color: var(--teks-gelap);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.mcq-soalan-num {
+  font-family: var(--font-ui);
+  color: var(--songket-merah);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.mcq-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.mcq-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 2px solid var(--abu-sedang);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s;
+  background: var(--abu-muda);
+  position: relative;
+}
+
+.mcq-option:hover {
+  border-color: var(--emas-terang);
+  background: rgba(212,175,55,0.08);
+  transform: translateX(4px);
+}
+
+.mcq-option .opt-letter {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--emas-terang);
+  color: var(--putih);
+  font-family: var(--font-tajuk);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mcq-option .opt-text {
+  font-family: var(--font-tubuh);
+  color: var(--teks-gelap);
+  font-size: 0.97rem;
+}
+
+/* MCQ — Keputusan Betul/Salah */
+.mcq-option.betul {
+  border-color: var(--hijau-betul);
+  background: rgba(39, 174, 96, 0.1);
+}
+
+.mcq-option.betul .opt-letter {
+  background: var(--hijau-betul);
+}
+
+.mcq-option.salah {
+  border-color: var(--merah-salah);
+  background: rgba(231, 76, 60, 0.1);
+  opacity: 0.6;
+}
+
+.mcq-option.salah .opt-letter {
+  background: var(--merah-salah);
+}
+
+.mcq-option.disabled {
+  pointer-events: none;
+}
+
+/* MCQ — Penerangan (Explanation) */
+.mcq-explanation {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: rgba(46, 134, 193, 0.08);
+  border-left: 4px solid var(--biru-info);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+  color: var(--kayu-gelap);
+  line-height: 1.5;
+  animation: slideDown 0.35s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   TIMELINE GAME — Susun Garis Masa
+   ============================================================ */
+.timeline-instruksi {
+  font-size: 0.88rem;
+  color: var(--kayu-sedang);
+  margin-bottom: 18px;
+  text-align: center;
+  font-style: italic;
+}
+
+.timeline-drop-zone {
+  border: 2px dashed var(--abu-sedang);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 80px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  transition: border-color 0.3s, background 0.3s;
+  background: rgba(245, 230, 211, 0.5);
+}
+
+.timeline-drop-zone.drag-over {
+  border-color: var(--emas-terang);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.timeline-drop-zone .drop-placeholder {
+  color: var(--abu-sedang);
+  font-style: italic;
+  font-size: 0.88rem;
+  width: 100%;
+  text-align: center;
+}
+
+.timeline-item {
+  background: var(--songket-merah);
+  color: var(--putih);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(139,26,26,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139,26,26,0.4);
+}
+
+.timeline-item:active { cursor: grabbing; }
+
+.timeline-item .year-tag {
+  background: var(--emas-terang);
+  color: var(--kayu-gelap);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+}
+
+/* Timeline — Bank Item (Pilihan) */
+.timeline-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Timeline — Keputusan */
+.timeline-result {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  animation: slideDown 0.3s ease;
+}
+
+.timeline-result.betul {
+  background: rgba(39, 174, 96, 0.12);
+  color: var(--hijau-betul);
+  border: 1px solid var(--hijau-betul);
+}
+
+.timeline-result.salah {
+  background: rgba(231, 76, 60, 0.12);
+  color: var(--merah-salah);
+  border: 1px solid var(--merah-salah);
+}
+
+/* ============================================================
+   NAVIGASI BUTANG BAWAH (Next / Back)
+   ============================================================ */
+.game-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--abu-sedang);
+}
+
+.game-progress-text {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--kayu-terang);
+}
+
+/* ============================================================
+   MODAL UMUM (Selamat Datang, Pesan, dsb)
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(59, 35, 20, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-overlay.hidden { display: none !important; }
+
+.modal-box {
+  background: var(--putih);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: var(--bayang-kuat);
+  border-top: 4px solid var(--emas-terang);
+  animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-align: center;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-box h3 {
+  font-family: var(--font-tajuk);
+  color: var(--songket-merah);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.modal-box p {
+  color: var(--kayu-sedang);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.modal-box .modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   PANEL ADMIN (Tersembunyi — Akses melalui Footer)
+   ============================================================ */
+#admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 12, 6, 0.88);
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+#admin-overlay.active { display: flex; }
+
+/* Admin — Header */
+.admin-header {
+  background: linear-gradient(135deg, var(--kayu-gelap), var(--songket-burgundy));
+  padding: 18px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.admin-header h2 {
+  font-family: var(--font-tajuk);
+  color: var(--emas-cahaya);
+  font-size: 1.3rem;
+}
+
+.admin-header .btn-tutup-admin {
+  background: var(--songket-merah-terang);
+  color: var(--putih);
+  border: none;
+  padding: 7px 18px;
+  border-radius: 18px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.admin-header .btn-tutup-admin:hover { filter: brightness(1.15); }
+
+/* Admin — Content Area */
+.admin-content {
+  flex: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 28px 16px;
+  width: 100%;
+}
+
+/* Admin — Dropdown Pilih Game */
+.admin-row {
+  margin-bottom: 20px;
+}
+
+.admin-row label {
+  display: block;
+  font-family: var(--font-ui);
+  color: var(--emas-cahaya);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.admin-row select,
+.admin-row input,
+.admin-row textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: var(--putih);
+  font-family: var(--font-tubuh);
+  font-size: 0.92rem;
+  transition: border-color 0.3s;
+}
+
+.admin-row select:focus,
+.admin-row input:focus,
+.admin-row textarea:focus {
+  outline: none;
+  border-color: var(--emas-terang);
+  background: rgba(255,255,255,0.12);
+}
+
+.admin-row select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23D4AF37' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  color: var(--putih);
+  /* Warna option dalam dropdown */
+}
+
+.admin-row select option {
+  background: var(--kayu-gelap);
+  color: var(--putih);
+}
+
+/* Admin — Borang Dinamik Container */
+#admin-form-container {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  min-height: 100px;
+}
+
+/* Admin — Input Item (untuk tambah row dinamik) */
+.admin-item-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-end;
+}
+
+.admin-item-row input,
+.admin-item-row textarea {
+  flex: 1;
+}
+
+.admin-item-row .btn-hapus-item {
+  background: var(--songket-merah-terang);
+  color: var(--putih);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: filter 0.2s;
+}
+
+.admin-item-row .btn-hapus-item:hover { filter: brightness(1.2); }
+
+.btn-tambah-item {
+  background: rgba(212,175,55,0.15);
+  color: var(--emas-cahaya);
+  border: 1px dashed var(--emas-terang);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.25s;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.btn-tambah-item:hover { background: rgba(212,175,55,0.25); }
+
+/* Admin — Preview JSON */
+#json-preview {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: var(--emas-cahaya);
+  white-space: pre-wrap;
+  word-break: break-all;
+  min-height: 80px;
+  margin-bottom: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Admin — Aksi Butang */
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-actions .btn-generate {
+  background: linear-gradient(135deg, var(--emas-terang), var(--emas-gelak));
+  color: var(--putih);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s;
+}
+
+.admin-actions .btn-generate:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.admin-actions .btn-copy {
+  background: rgba(46, 134, 193, 0.2);
+  color: #5dade2;
+  border: 1px solid rgba(46,134,193,0.4);
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.admin-actions .btn-copy:hover { background: rgba(46, 134, 193, 0.35); }
+
+/* Admin — Mesej Status */
+.admin-status {
+  margin-top: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--hijau-betul);
+  text-align: center;
+  min-height: 1.2em;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+#footer {
+  text-align: center;
+  padding: 28px 16px 18px;
+  margin-top: 40px;
+  border-top: 1px solid rgba(139, 105, 20, 0.15);
+}
+
+#footer p {
+  font-size: 0.75rem;
+  color: var(--kayu-terang);
+  margin-bottom: 6px;
+}
+
+#footer .link-admin {
+  font-size: 0.7rem;
+  color: rgba(160, 113, 79, 0.5);
+  text-decoration: none;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+#footer .link-admin:hover {
+  color: var(--emas-terang);
+}
+
+/* ============================================================
+   PASSWORD PROMPT (Admin Access)
+   ============================================================ */
+#password-modal .modal-box input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--abu-sedang);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-tubuh);
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+#password-modal .modal-box input:focus {
+  outline: none;
+  border-color: var(--emas-terang);
+}
+
+#password-modal .error-msg {
+  color: var(--merah-salah);
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+  min-height: 1.2em;
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+
+/* Spinner Loading */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--abu-sedang);
+  border-top-color: var(--emas-terang);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  text-align: center;
+  color: var(--kayu-sedang);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* Notification Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--kayu-gelap);
+  color: var(--emas-cahaya);
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  box-shadow: var(--bayang-kuat);
+  z-index: 2000;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   RESPONSIF — Mobile (max 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  #header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #header .logo-area h1 { font-size: 1rem; }
+  #header .logo-area .logo-icon { width: 34px; height: 34px; font-size: 18px; }
+
+  .info-chip { font-size: 0.75rem; padding: 4px 10px; }
+
+  #app-container { padding: 16px 10px; }
+
+  #screen-home .hero-badge { width: 110px; height: 110px; font-size: 48px; }
+  #screen-home h2 { font-size: 1.5rem; }
+
+  #unit-grid { grid-template-columns: 1fr; }
+
+  #game-area { padding: 18px; }
+
+  .mcq-option { padding: 12px 14px; }
+  .mcq-option .opt-letter { width: 28px; height: 28px; font-size: 0.8rem; }
+
+  .game-nav { flex-direction: column; gap: 10px; }
+
+  .admin-content { padding: 16px 10px; }
+  .admin-item-row { flex-direction: column; }
+  .admin-item-row input { width: 100%; }
+}
+
+/* ============================================================
+   RESPONSIF — Tablet (max 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+  #app-container { max-width: 720px; }
+  #unit-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
